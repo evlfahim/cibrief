@@ -37,3 +37,33 @@ describe('cli brief', () => {
     expect(md).toContain('## Repro');
   });
 });
+
+describe('cli error handling', () => {
+  let dir: string;
+  beforeAll(() => {
+    dir = mkdtempSync(join(tmpdir(), 'cibrief-cli-err-'));
+  });
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+  it('exits 1 with a clear message when --log is missing', () => {
+    let err: any;
+    try {
+      execSync(`node ${cliPath} brief --log ${join(dir, 'nope.log')} --out ${join(dir, 'b.html')} --repo ${dir}`, { stdio: 'pipe' });
+    } catch (e: any) { err = e; }
+    expect(err).toBeTruthy();
+    expect(err.status).toBe(1);
+    expect(String(err.stderr)).toContain('log file not found');
+  });
+
+  it('exits 1 with a clear message for invalid --format', () => {
+    const log = join(dir, 'ok.log');
+    writeFileSync(log, '$ npm test\nError: boom\n');
+    let err: any;
+    try {
+      execSync(`node ${cliPath} brief --log ${log} --out ${join(dir, 'b.html')} --repo ${dir} --format bogus`, { stdio: 'pipe' });
+    } catch (e: any) { err = e; }
+    expect(err).toBeTruthy();
+    expect(err.status).toBe(1);
+    expect(String(err.stderr)).toContain('invalid --format');
+  });
+});

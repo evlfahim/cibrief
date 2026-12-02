@@ -63,12 +63,26 @@ Reads a CI log, git state and CODEOWNERS from the repo and writes a one-page bri
   process.exit(2);
 }
 
+function fail(msg: string): never {
+  console.error(`Error: ${msg}`);
+  process.exit(1);
+}
+
 function cmdBrief(flags: Record<string, string | boolean>): void {
   const logPath = flags.log as string | undefined;
   const outPath = flags.out as string | undefined;
   if (!logPath || !outPath) usage();
+  const fmt = (flags.format as string) ?? (resolve(outPath).endsWith('.md') || resolve(outPath).endsWith('.markdown') ? 'markdown' : 'html');
+  if (fmt !== 'html' && fmt !== 'markdown') fail(`invalid --format "${fmt}" (expected "html" or "markdown")`);
   const repo = resolve((flags.repo as string) ?? process.cwd());
-  const log = readFileSync(resolve(logPath), 'utf8');
+  const resolvedLog = resolve(logPath);
+  if (!existsSync(resolvedLog)) fail(`log file not found: ${logPath}`);
+  let log: string;
+  try {
+    log = readFileSync(resolvedLog, 'utf8');
+  } catch (err) {
+    fail(`could not read log file ${logPath}: ${(err as Error).message}`);
+  }
 
   const branch = (flags.branch as string) ?? git(repo, 'rev-parse --abbrev-ref HEAD');
   const commitSha = (flags['commit-sha'] as string) ?? git(repo, 'rev-parse HEAD');
@@ -93,7 +107,6 @@ function cmdBrief(flags: Record<string, string | boolean>): void {
 
   const brief = generateBrief(input);
   const out = resolve(outPath);
-  const fmt = (flags.format as string) ?? (out.endsWith('.md') || out.endsWith('.markdown') ? 'markdown' : 'html');
   const content = fmt === 'markdown' ? renderMarkdown(brief) : renderHtml(brief);
   writeFileSync(out, content);
   console.log(`Wrote ${fmt} brief to ${out}`);
