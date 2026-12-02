@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { execSync } from 'node:child_process';
+import { execSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -65,5 +65,26 @@ describe('cli error handling', () => {
     expect(err).toBeTruthy();
     expect(err.status).toBe(1);
     expect(String(err.stderr)).toContain('invalid --format');
+  });
+});
+
+describe('cli git repo warning', () => {
+  let dir: string;
+  beforeAll(() => {
+    dir = mkdtempSync(join(tmpdir(), 'cibrief-cli-norepo-'));
+    writeFileSync(join(dir, 'ci.log'), '$ npm test\nError: boom\n');
+  });
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+  it('warns when --repo is not a git repo', () => {
+    const out = join(dir, 'brief.html');
+    let err: any;
+    try {
+      execSync(`node ${cliPath} brief --log ${join(dir, 'ci.log')} --out ${out} --repo ${dir}`, { stdio: 'pipe' });
+    } catch (e: any) { err = e; }
+    expect(existsSync(out)).toBe(true);
+    const r = spawnSync('node', [cliPath, 'brief', '--log', join(dir, 'ci.log'), '--out', out, '--repo', dir], { encoding: 'utf8' });
+    expect(r.status).toBe(0);
+    expect(r.stderr).toContain('not a git repository');
   });
 });

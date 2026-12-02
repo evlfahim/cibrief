@@ -75,6 +75,10 @@ function cmdBrief(flags: Record<string, string | boolean>): void {
   const fmt = (flags.format as string) ?? (resolve(outPath).endsWith('.md') || resolve(outPath).endsWith('.markdown') ? 'markdown' : 'html');
   if (fmt !== 'html' && fmt !== 'markdown') fail(`invalid --format "${fmt}" (expected "html" or "markdown")`);
   const repo = resolve((flags.repo as string) ?? process.cwd());
+  const isGitRepo = git(repo, 'rev-parse --is-inside-work-tree') === 'true';
+  if (!isGitRepo) {
+    console.error(`Warning: ${repo} is not a git repository; branch/commit/author context will be missing.`);
+  }
   const resolvedLog = resolve(logPath);
   if (!existsSync(resolvedLog)) fail(`log file not found: ${logPath}`);
   let log: string;

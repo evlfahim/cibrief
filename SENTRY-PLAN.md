@@ -46,4 +46,4 @@ Keep packages/core pure and UI-free; CLI, web page and VS Code extension import 
 - [x] 16. Add friendly error handling in CLI for missing --log file and invalid --format values (exit 1 with a clear message)
 - [x] 17. Add friendly error handling in web build script for missing --log file
 - [x] 18. Add friendly EADDRINUSE handling in web serve and pick a free default port or report the conflict
-- [ ] 19. Warn or error when --repo/cwd is not a git repo so missing branch/commit/author context is visible
+- [x] 19. Warn or error when --repo/cwd is not a git repo so missing branch/commit/author context is visible
