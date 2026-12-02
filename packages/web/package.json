@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": { "build": "echo web-static", "test": "echo web-no-tests" },
-  "dependencies": { "@cibrief/core": "workspace:*" }
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node dist-src/build.js",
+    "serve": "node dist-src/serve.js",
+    "test": "node dist-src/build.js --out dist/index.html && test -s dist/index.html"
+  },
+  "dependencies": { "@cibrief/core": "workspace:*" },
+  "devDependencies": { "@types/node": "^26.6.11", "typescript": "^5.6.0" }
 }
