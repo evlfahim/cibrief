@@ -3,3 +3,4 @@ export function smoke(): string { return 'cibrief-core-ok'; }
 export * from './types.js';
 export * from './parser.js';
 export * from './classifier.js';
+export * from './repro.js';
