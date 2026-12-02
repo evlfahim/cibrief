@@ -31,7 +31,7 @@ Keep packages/core pure and UI-free; CLI, web page and VS Code extension import 
 - [x] 1. Initialize pnpm workspace with packages/core, packages/cli, packages/web and packages/vscode; add Vitest and a smoke test
 - [x] 2. Run pnpm install and pnpm test; verify the smoke test passes
 - [x] 3. Define CIBriefInput and Brief types in packages/core for logs, failing command, files, owners and next action
-- [ ] 4. Add parser that extracts failing step, exit code, error lines and changed files from CI logs
+- [x] 4. Add parser that extracts failing step, exit code, error lines and changed files from CI logs
 - [ ] 5. Add classifier that maps errors to test, build, lint, typecheck, dependency or infra
 - [ ] 6. Add repro builder that derives the smallest rerun command from package scripts and the failing command
 - [ ] 7. Add owner resolver that reads CODEOWNERS and falls back to the latest commit author

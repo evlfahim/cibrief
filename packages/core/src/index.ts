@@ -1,3 +1,4 @@
 export const VERSION = '0.1.0';
 export function smoke(): string { return 'cibrief-core-ok'; }
 export * from './types.js';
+export * from './parser.js';

@@ -2,3 +2,5 @@
 2026-12-02 05:12 Step 2 done: pnpm install clean; pnpm test passes (core 2, cli 1, vscode 1).
 - 2026-12-02 09:11 Step 2 done: Ran pnpm install (clean, lockfile up to date) and pnpm test (build + tests pass: core 2, cli 1, vscode 1). Marked step 2 done in plan and log.
 - 2026-12-02 05:12 Step 3 done: Added CIBriefInput/Brief types in packages/core/src/types.ts (FailureKind, ChangedFile, Owner, FailingStep, NextAction, CIBriefInput, Brief); exported from index; added types.test.ts; build+tests pass (4 tests).
+- 2026-12-02 09:12 Step 3 done: Added CIBriefInput and Brief types in packages/core/src/types.ts (FailureKind, ChangedFile, Owner, FailingStep, NextAction, CIBriefInput, Brief), exported from index.ts, added types.test.ts; pnpm build and test pass (4 tests).
+- 2026-12-02 09:13 Step 4 done: Added packages/core/src/parser.ts (parseLog) extracting failing step, exit code, error lines, changed files and excerpt; exported from index; added parser.test.ts (4 tests); build+tests pass (8 tests).
