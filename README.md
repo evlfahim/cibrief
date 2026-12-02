@@ -1,8 +1,24 @@
 # CIBrief
 
-CIBrief turns a failing check into a one-page local brief with repro, owner and next command, so the fix starts before the dashboard gets reopened.
+**CIBrief turns a failing check into a one-page local brief — repro, owner and next command — so the fix starts before the dashboard gets reopened.**
+
+![CIBrief desktop](docs/screenshots/desktop.png)
+
+![CIBrief mobile](docs/screenshots/mobile.png)
 
 Local-first: reads CI logs, git state and CODEOWNERS without paid services. Offline and deterministic — no network required for core brief generation.
+
+## Why CIBrief vs. the alternatives
+
+| Tool | Shows red checks? | Next action? | Owner? | Repro? | Local-first? |
+| --- | --- | --- | --- | --- | --- |
+| Generic CI dashboards | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Raw log viewers | ✅ | ❌ | ❌ | ❌ | ✅ |
+| Issue trackers | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Sentry-style alerts | ✅ | ⚠️ | ❌ | ❌ | ❌ |
+| **CIBrief** | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+CIBrief ends in action: a one-page brief with the failing step, likely cause, repro command, owner and the next command to run.
 
 ## Features
 
@@ -13,13 +29,7 @@ Local-first: reads CI logs, git state and CODEOWNERS without paid services. Offl
 - Actionable next command: rerun failing test, open failing file, or inspect log
 - Outputs Markdown and self-contained HTML for PR comments or local review
 - VS Code webview and CLI views over the same core engine
-
-## Repository layout
-
-- `packages/core` — pure TypeScript engine: parser, classifier, repro builder, owner resolver, next-action generator, renderers. No UI dependencies.
-- `packages/cli` — `cibrief` command-line tool.
-- `packages/web` — self-contained HTML page built from the same renderer.
-- `packages/vscode` — VS Code extension wrapper (webview).
+- Offline and deterministic: no network required for core brief generation
 
 ## Install
 
@@ -104,6 +114,13 @@ const md = renderMarkdown(brief);    // Markdown for PR comments
 ```
 
 Keep the core engine free of Node/DOM/VS Code dependencies; put all I/O (file reads, git, env) in the host (CLI, web build script, extension).
+
+## Repository layout
+
+- `packages/core` — pure TypeScript engine: parser, classifier, repro builder, owner resolver, next-action generator, renderers. No UI dependencies.
+- `packages/cli` — `cibrief` command-line tool.
+- `packages/web` — self-contained HTML page built from the same renderer.
+- `packages/vscode` — VS Code extension wrapper (webview).
 
 ## License
 
