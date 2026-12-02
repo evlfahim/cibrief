@@ -40,6 +40,6 @@ Keep packages/core pure and UI-free; CLI, web page and VS Code extension import 
 - [x] 10. Add CLI command cibrief brief --log <file> --out <file> and verify it writes a brief
 - [x] 11. Add web page that loads a generated brief and renders the same one-page layout
 - [x] 12. Add VS Code extension that calls core and shows the brief in a webview
-- [ ] 13. Add fixture-based tests for parser, classifier, owner lookup and renderer
+- [x] 13. Add fixture-based tests for parser, classifier, owner lookup and renderer
 - [ ] 14. Run pnpm test and pnpm build; verify CLI, web and extension build cleanly
 - [ ] 15. Write README with install, run, test, CLI usage, web usage and plugin-wrapping notes

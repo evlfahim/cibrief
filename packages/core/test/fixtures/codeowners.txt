@@ -1,0 +1,5 @@
+# comment line
+* @org/core
+/packages/core/** @org/core-team
+/packages/cli/** @org/cli-team
+*.md @org/docs

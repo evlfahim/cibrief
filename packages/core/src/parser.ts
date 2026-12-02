@@ -13,7 +13,12 @@ const ERROR_PATTERNS = [
   /\bcannot\b/i,
   /\bnot found\b/i,
   /\bAssertionError\b/,
+  /\bSyntaxError\b/,
+  /\bTypeError\b/,
+  /\bReferenceError\b/,
   /\bTS\d{3,4}\b/,
+  /\bERR_[A-Z_]+\b/,
+  /\bERR_PNPM_\w+/,
 ];
 
 const EXIT_CODE_PATTERNS = [

@@ -1,0 +1,2 @@
+diff --git a/src/foo.ts b/src/foo.ts
+diff --git a/src/bar.ts b/src/bar.ts
