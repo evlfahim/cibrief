@@ -28,7 +28,7 @@ TypeScript/Node core library, CLI, plain HTML/CSS renderer, VS Code extension wr
 Keep packages/core pure and UI-free; CLI, web page and VS Code extension import the same generateBrief(input) API. VS Code plugin: activate extension, run core against local .ci/logs or git diff, render HTML webview; web: serve the same renderer; CLI: cibrief brief --log ci.log --out brief.html
 
 ## Steps
-- [ ] 1. Initialize pnpm workspace with packages/core, packages/cli, packages/web and packages/vscode; add Vitest and a smoke test
+- [x] 1. Initialize pnpm workspace with packages/core, packages/cli, packages/web and packages/vscode; add Vitest and a smoke test
 - [ ] 2. Run pnpm install and pnpm test; verify the smoke test passes
 - [ ] 3. Define CIBriefInput and Brief types in packages/core for logs, failing command, files, owners and next action
 - [ ] 4. Add parser that extracts failing step, exit code, error lines and changed files from CI logs

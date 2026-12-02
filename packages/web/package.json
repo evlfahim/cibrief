@@ -1,0 +1,8 @@
+{
+  "name": "@cibrief/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "echo web-static", "test": "echo web-no-tests" },
+  "dependencies": { "@cibrief/core": "workspace:*" }
+}
