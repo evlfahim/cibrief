@@ -3,7 +3,7 @@
  * Build the web page: generate a brief from a CI log (or the embedded sample)
  * and write a self-contained dist/index.html using the same renderer as the CLI.
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateBrief, renderHtml } from '@cibrief/core';
@@ -19,7 +19,24 @@ function arg(flag: string): string | undefined {
 
 const logPath = arg('--log');
 const outPath = arg('--out') ?? join(webRoot, 'dist', 'index.html');
-const log = logPath ? readFileSync(resolve(logPath), 'utf8') : SAMPLE_LOG;
+
+function fail(msg: string): never {
+  console.error(`Error: ${msg}`);
+  process.exit(1);
+}
+
+let log: string;
+if (logPath) {
+  const resolved = resolve(logPath);
+  if (!existsSync(resolved)) fail(`log file not found: ${logPath}`);
+  try {
+    log = readFileSync(resolved, 'utf8');
+  } catch (err) {
+    fail(`could not read log file ${logPath}: ${(err as Error).message}`);
+  }
+} else {
+  log = SAMPLE_LOG;
+}
 
 const brief = generateBrief({
   log,

@@ -44,6 +44,6 @@ Keep packages/core pure and UI-free; CLI, web page and VS Code extension import 
 - [x] 14. Run pnpm test and pnpm build; verify CLI, web and extension build cleanly
 - [x] 15. Write README with install, run, test, CLI usage, web usage and plugin-wrapping notes
 - [x] 16. Add friendly error handling in CLI for missing --log file and invalid --format values (exit 1 with a clear message)
-- [ ] 17. Add friendly error handling in web build script for missing --log file
+- [x] 17. Add friendly error handling in web build script for missing --log file
 - [ ] 18. Add friendly EADDRINUSE handling in web serve and pick a free default port or report the conflict
 - [ ] 19. Warn or error when --repo/cwd is not a git repo so missing branch/commit/author context is visible
