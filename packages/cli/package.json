@@ -2,8 +2,19 @@
   "name": "@cibrief/cli",
   "version": "0.1.0",
   "type": "module",
-  "bin": { "cibrief": "./dist/cli.js" },
-  "scripts": { "build": "tsc -p tsconfig.json", "test": "vitest run" },
-  "dependencies": { "@cibrief/core": "workspace:*" },
-  "devDependencies": { "typescript": "^5.6.0", "vitest": "^2.1.0" }
+  "bin": {
+    "cibrief": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cibrief/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
 }
