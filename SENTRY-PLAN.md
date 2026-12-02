@@ -36,7 +36,7 @@ Keep packages/core pure and UI-free; CLI, web page and VS Code extension import 
 - [x] 6. Add repro builder that derives the smallest rerun command from package scripts and the failing command
 - [x] 7. Add owner resolver that reads CODEOWNERS and falls back to the latest commit author
 - [x] 8. Add next-action generator that returns rerun, open-file and inspect-log commands
-- [ ] 9. Add Markdown and self-contained HTML renderers in packages/core
+- [x] 9. Add Markdown and self-contained HTML renderers in packages/core
 - [ ] 10. Add CLI command cibrief brief --log <file> --out <file> and verify it writes a brief
 - [ ] 11. Add web page that loads a generated brief and renders the same one-page layout
 - [ ] 12. Add VS Code extension that calls core and shows the brief in a webview
